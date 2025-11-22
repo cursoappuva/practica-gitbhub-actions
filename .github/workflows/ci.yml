@@ -1,0 +1,28 @@
+name: CI HTML/CSS
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  check-static-site:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Mostrar archivos del repositorio
+        run: ls -R
+
+      - name: Verificar que existe index.html
+        run: test -f index.html
+
+      - name: Verificar que existe styles.css
+        run: test -f styles.css
+
+      - name: Mostrar mensaje de éxito
+        run: echo "Estructura HTML/CSS verificada correctamente."
+
